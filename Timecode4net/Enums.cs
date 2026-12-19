@@ -25,7 +25,7 @@ namespace Timecode4net
         /// </summary>
         fps30,
         /// <summary>
-        ///     SMPTE 30frames/sec.
+        ///     SMPTE 48frames/sec.
         /// </summary>
         fps48,
         /// <summary>

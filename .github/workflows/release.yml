@@ -1,0 +1,43 @@
+name: Release
+
+# Push a tag such as v2.0.0 to publish to nuget.org via Trusted Publishing (OIDC).
+# One-time setup on nuget.org: add a Trusted Publishing policy for
+#   owner: ailen0ada, repository: Timecode4net, workflow file: release.yml
+# and set the repository secret NUGET_USER to your nuget.org user name (not e-mail).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          dotnet-version: 10.0.x
+
+      - name: Check tag matches project version
+        run: |
+          version=$(dotnet msbuild Timecode4net -getProperty:Version)
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match project version ${version}"
+            exit 1
+          fi
+
+      - run: dotnet test -c Release
+      - run: dotnet pack Timecode4net -c Release -o out
+
+      - name: NuGet login (OIDC)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to nuget.org
+        run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
