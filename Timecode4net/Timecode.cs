@@ -79,6 +79,8 @@ namespace Timecode4net
 
         private readonly int _frameRate;
 
+        public FrameRate FrameRate => _rawFrameRate;
+
         public int TotalFrames { get; private set; }
     
         public int Hours { get; private set; }
@@ -111,7 +113,7 @@ namespace Timecode4net
 
         public TimeSpan ToTimeSpan()
         {
-            var framesInMsec = this.TotalFrames * FrameRate.msec.ToInt() / this._rawFrameRate.ToDouble();
+            var framesInMsec = this.TotalFrames * FrameRate.msec.ToDouble() / this._rawFrameRate.ToDouble();
             return TimeSpan.FromMilliseconds(framesInMsec);
         }
 
