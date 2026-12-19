@@ -6,6 +6,7 @@
 
 ## Features
 
+- targets .NET 10 or later (tested on .NET 10 and .NET 11)
 - supports 23.98, 24, 25, 29.97, 30, 48, 50, 59.94, 60 fps and msec
 - supports drop-frame and non-drop-frame codes
 - instantiate timecodes from frame count, string time code and `TimeSpan`

@@ -3,6 +3,7 @@
 ## 2.0.0 - 2026-12-19
 
 ### Breaking changes
+- Targets .NET 10 (LTS) or later. .NET 8 is no longer targeted (end of support: 2026-11). Tested on .NET 10 and .NET 11.
 - `Timecode` is now `sealed` and immutable.
 - All values are normalized into a 24-hour period. Negative frame counts and counts of 24 hours or more wrap around
   (e.g. `FromFrames(-1, fps25, false)` is `23:59:59:24`).
