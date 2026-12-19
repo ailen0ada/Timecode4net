@@ -1,16 +1,37 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <PackageId>Timecode4net</PackageId>
-    <PackageVersion>1.1.0</PackageVersion>
-    <Authors>ailen0ada</Authors>
-    <Description>Timecode4net is a C# class for operations with SMPTE timecodes.</Description>
-    <PackageLicenseUrl>http://www.opensource.org/licenses/mit-license.php</PackageLicenseUrl>
-    <PackageProjectUrl>https://github.com/ailen0ada/Timecode4net</PackageProjectUrl>
-    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-    <PackageTags>SMPTE</PackageTags>
-    <LangVersion>default</LangVersion>
     <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Timecode4net</PackageId>
+    <Version>2.0.0</Version>
+    <Authors>ailen0ada</Authors>
+    <Description>Timecode4net is a C# class for operations with SMPTE timecodes: drop-frame / non-drop-frame conversion, parsing and arithmetic.</Description>
+    <Copyright>Copyright 2017-2026 ailen0ada</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/ailen0ada/Timecode4net</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ailen0ada/Timecode4net</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>SMPTE;timecode;dropframe</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>See https://github.com/ailen0ada/Timecode4net/blob/master/CHANGELOG.md</PackageReleaseNotes>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>
